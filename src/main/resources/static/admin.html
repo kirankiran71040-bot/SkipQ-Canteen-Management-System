@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#233D32">
+
+    <title>SkipQ. | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <script src="/js/admin.js?v=4" defer></script>
+
+</head>
+
+<body class="admin-page">
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/admin.html" class="brand">
+                SkipQ<span>.</span> Admin
+            </a>
+
+            <nav class="nav-links">
+
+                
+
+                
+
+                <a href="/admin.html" class="active">
+                    Admin
+                </a>
+
+            <button type="button" id="adminLogout" class="primary-button">Logout</button></nav>
+
+            <span class="connection-status"
+                  id="adminStatus">
+                Connecting...
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- Dashboard heading -->
+
+        <section class="admin-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    CANTEEN MANAGEMENT
+                </span>
+
+                <h1>Business overview.</h1>
+
+                <p>
+                    Monitor, understand and improve
+                    your canteen operations.
+                </p>
+
+            </div>
+
+            <div class="admin-date" id="adminDate">
+                Loading date...
+            </div>
+
+        </section>
+
+
+        <!-- Business statistics -->
+
+        <section class="admin-stats">
+
+            <article class="admin-stat">
+
+                <span>Order revenue</span>
+
+                <strong id="totalRevenue">--</strong>
+
+                <p>Total value of recorded orders</p>
+
+            </article>
+
+
+            <article class="admin-stat">
+
+                <span>Total orders</span>
+
+                <strong id="totalOrders">--</strong>
+
+                <p>All recorded orders</p>
+
+            </article>
+
+
+            <article class="admin-stat">
+
+                <span>Available stock</span>
+
+                <strong id="availableStock">--</strong>
+
+                <p>Remaining food units</p>
+
+            </article>
+
+
+            <article class="admin-stat">
+
+                <span>Prepared orders</span>
+
+                <strong id="preparedOrders">--</strong>
+
+                <p>Ready for pickup</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- Analytics -->
+
+        <section class="analytics-grid">
+
+            <article class="admin-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            STUDENT PREFERENCES
+                        </span>
+
+                        <h2>Food demand.</h2>
+
+                        <p>Quantity ordered by food item.</p>
+
+                    </div>
+
+                </div>
+
+                <div id="foodDemandChart"
+                     class="demand-chart">
+
+                    <p>Loading analytics...</p>
+
+                </div>
+
+            </article>
+
+
+            <article class="admin-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            KITCHEN OPERATIONS
+                        </span>
+
+                        <h2>Order activity.</h2>
+
+                        <p>Current order distribution.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-chart"
+                     id="activityChart">
+
+                    <p>Loading activity...</p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Inventory management -->
+
+        <section class="admin-panel inventory-panel"
+                 id="inventory">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        STOCK MANAGEMENT
+                    </span>
+
+                    <h2>Inventory overview.</h2>
+
+                    <p>
+                        Monitor food availability
+                        and identify low-stock items.
+                    </p>
+
+                </div>
+
+                <span class="inventory-alert"
+                      id="stockAlert">
+                    Checking stock...
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Food item</th>
+
+                            <th>Category</th>
+
+                            <th>Price</th>
+
+                            <th>Available stock</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="inventoryTable">
+
+                        <tr>
+
+                            <td colspan="5">
+                                Loading inventory...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Transaction history -->
+
+        <section class="admin-panel transactions-panel"
+                 id="transactions">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ORDER RECORDS
+                    </span>
+
+                    <h2>Recent transactions.</h2>
+
+                    <p>
+                        Monitor recorded canteen orders.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="primary-button export-button"
+                        id="exportButton"
+                        disabled>
+
+                    Export CSV
+
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Order ID</th>
+
+                            <th>Food item</th>
+
+                            <th>Quantity</th>
+
+                            <th>Amount</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="transactionsTable">
+
+                        <tr>
+
+                            <td colspan="5">
+                                Loading transactions...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Data information -->
+
+        <div class="admin-data-note">
+
+            <p>
+                Dashboard values are calculated
+                from recorded orders and current inventory.
+            </p>
+
+            <span id="lastUpdated">
+                Waiting for synchronisation...
+            </span>
+
+        </div>
+
+    </main>
+
+
+    <!-- Notifications -->
+
+    <div class="toast"
+         id="toast"
+         role="status"
+         hidden>
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="/admin.html" class="brand">
+                SkipQ<span>.</span>
+            </a>
+
+            <p>Good food. Better breaks.</p>
+
+            <span>Canteen administration system</span>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+
+
+
+

@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#233D32">
+
+    <title>SkipQ. | Kitchen Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/chef.css?v=5">
+
+    <script src="/js/chef.js?v=5" defer></script>
+</head>
+
+<body class="chef-page">
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/chef.html" class="brand">
+                SkipQ<span>.</span> Kitchen
+            </a>
+
+            <nav class="nav-links">
+                
+                <a href="/chef.html" class="active">
+                    Kitchen
+                </a>
+            </nav>
+
+            <span class="connection-status"
+                  id="kitchenStatus">
+                Connecting...
+            </span>
+
+        </div>
+
+    </header>
+
+    <section class="chef-account" aria-label="Chef account">
+
+    <div class="chef-account-info">
+
+        <div class="chef-avatar" id="chefAvatar">C</div>
+
+        <div>
+            <strong id="chefName">Kitchen staff</strong>
+            <span>Kitchen staff | CHEF</span>
+        </div>
+
+    </div>
+
+    <button type="button"
+            class="chef-logout"
+            id="chefLogoutButton">
+        Logout
+    </button>
+
+</section>
+<main class="main-container">
+
+        <!-- Kitchen heading -->
+
+        <section class="kitchen-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    KITCHEN COMMAND CENTRE
+                </span>
+
+                <h1>Let's get cooking.</h1>
+
+                <p>
+                    Manage orders and keep campus moving.
+                </p>
+
+            </div>
+
+            <div class="kitchen-clock" id="kitchenClock">
+                --:--
+            </div>
+
+        </section>
+
+
+        <!-- Live statistics -->
+
+        <section class="kitchen-stats">
+
+            <article class="stat-card">
+
+                <span>Waiting orders</span>
+
+                <strong id="waitingCount">0</strong>
+
+                <p>Awaiting preparation</p>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span>Cooking now</span>
+
+                <strong id="cookingCount">0</strong>
+
+                <p>In the kitchen</p>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span>Ready for pickup</span>
+
+                <strong id="readyCount">0</strong>
+
+                <p>Preparation completed</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- Main kitchen action -->
+
+        <section class="kitchen-action">
+
+            <div>
+
+                <h2>Next order</h2>
+
+                <p id="nextOrderText">
+                    Checking the order queue...
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="primary-button"
+                    id="startNextButton"
+                    disabled>
+
+                Start next order
+
+            </button>
+
+        </section>
+
+
+        <!-- Kitchen order board -->
+
+        <section class="kitchen-board">
+
+            <!-- Waiting column -->
+
+            <div class="kitchen-column">
+
+                <div class="column-heading">
+
+                    <span class="stage-dot waiting-dot">
+                    </span>
+
+                    <h2>Waiting</h2>
+
+                </div>
+
+                <div id="waitingOrders"
+                     class="kitchen-orders"
+                     aria-live="polite">
+
+                    <p>Loading orders...</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Cooking column -->
+
+            <div class="kitchen-column">
+
+                <div class="column-heading">
+
+                    <span class="stage-dot cooking-dot">
+                    </span>
+
+                    <h2>Cooking</h2>
+
+                </div>
+
+                <div id="cookingOrders"
+                     class="kitchen-orders"
+                     aria-live="polite">
+
+                    <p>Loading orders...</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Ready column -->
+
+            <div class="kitchen-column">
+
+                <div class="column-heading">
+
+                    <span class="stage-dot ready-dot">
+                    </span>
+
+                    <h2>Ready for pickup</h2>
+
+                </div>
+
+                <div id="readyOrders"
+                     class="kitchen-orders"
+                     aria-live="polite">
+
+                    <p>Loading orders...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Notifications -->
+
+    <div class="toast"
+         id="toast"
+         role="status"
+         hidden>
+    </div>
+
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="/chef.html" class="brand">
+                SkipQ<span>.</span>
+            </a>
+
+            <p>Good food. Better breaks.</p>
+
+            <span>Kitchen management system</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+
+
+

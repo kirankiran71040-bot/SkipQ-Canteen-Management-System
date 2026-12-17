@@ -1,0 +1,480 @@
+﻿/* =================================
+   SKIPQ KITCHEN DESIGN SYSTEM
+================================= */
+
+.chef-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.chef-page .main-container {
+    width: 100%;
+    max-width: 1440px;
+    flex: 1;
+}
+
+.chef-page .brand {
+    font-size: 28px;
+}
+
+
+/* 01. KITCHEN HEADING */
+
+.kitchen-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin: 20px 0 32px;
+}
+
+.kitchen-heading h1 {
+    font-family: var(--font-heading);
+    color: var(--forest);
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.kitchen-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.kitchen-clock {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 24px;
+    color: var(--forest);
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+
+/* 02. STATISTICS */
+
+.kitchen-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card > span {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 48px;
+    line-height: 1.3;
+    margin: 8px 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card:nth-child(1) {
+    border-top: 4px solid var(--terracotta);
+}
+
+.stat-card:nth-child(1) strong {
+    color: #A34D28;
+}
+
+.stat-card:nth-child(2) {
+    border-top: 4px solid #C49345;
+}
+
+.stat-card:nth-child(2) strong {
+    color: #94631F;
+}
+
+.stat-card:nth-child(3) {
+    border-top: 4px solid var(--success);
+}
+
+.stat-card:nth-child(3) strong {
+    color: var(--success);
+}
+
+
+/* 03. NEXT ORDER */
+
+.kitchen-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 22px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+}
+
+.kitchen-action h2 {
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.kitchen-action p {
+    font-size: 14px;
+    color: #DFE4D9;
+    margin-top: 8px;
+}
+
+.kitchen-action .primary-button {
+    background: var(--cream);
+    color: var(--forest);
+    min-height: 52px;
+    white-space: nowrap;
+}
+
+.kitchen-action .primary-button:hover:not(:disabled) {
+    background: #E6BD99;
+}
+
+
+/* 04. ORDER BOARD */
+
+.kitchen-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.kitchen-column {
+    background: #EFEBE2;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    min-height: 320px;
+}
+
+.column-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 4px 18px;
+}
+
+.column-heading h2 {
+    color: var(--forest);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.stage-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.waiting-dot {
+    background: var(--terracotta);
+}
+
+.cooking-dot {
+    background: #C49345;
+}
+
+.ready-dot {
+    background: var(--success);
+}
+
+.kitchen-orders {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* 05. KITCHEN ORDER CARDS */
+
+.kitchen-order {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(35,61,50,.04);
+}
+
+.kitchen-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.kitchen-order-id {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.kitchen-order h3 {
+    color: var(--forest);
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.kitchen-order p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.kitchen-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    margin: 12px 0;
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--forest);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.kitchen-order.waiting {
+    border-left: 4px solid var(--terracotta);
+}
+
+.kitchen-order.cooking {
+    border-left: 4px solid #C49345;
+}
+
+.kitchen-order.ready {
+    border-left: 4px solid var(--success);
+}
+
+
+/* 06. READY BUTTON */
+
+.ready-button {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    min-height: 48px;
+    background: var(--success);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 14px;
+    transition: background .2s ease;
+}
+
+.ready-button:hover:not(:disabled) {
+    background: #285C3A;
+}
+
+.ready-message {
+    background: #E1EDE0;
+    color: #285C3A;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.kitchen-empty {
+    border: 1px dashed #CFCBC0;
+    border-radius: 14px;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* 07. TABLET RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+
+    .kitchen-board {
+        gap: 12px;
+    }
+
+    .kitchen-column {
+        padding: 12px;
+    }
+
+    .kitchen-order {
+        padding: 15px;
+    }
+
+    .kitchen-order h3 {
+        font-size: 19px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+}
+
+
+/* 08. MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .kitchen-heading {
+        flex-wrap: wrap;
+    }
+
+    .kitchen-clock {
+        font-size: 18px;
+        padding: 12px 18px;
+    }
+
+    .kitchen-stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 14px 10px;
+        border-radius: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 34px;
+    }
+
+    .stat-card > span {
+        font-size: 11px;
+    }
+
+    .stat-card p {
+        display: none;
+    }
+
+    .kitchen-action {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+    }
+
+    .kitchen-board {
+        grid-template-columns: 1fr;
+    }
+
+    .kitchen-column {
+        min-height: 160px;
+        padding: 16px;
+    }
+
+    .chef-page .brand {
+        font-size: 24px;
+    }
+}
+
+
+/* Chef account profile */
+
+.chef-account {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 16px 22px;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+    background: #233D32;
+    color: #ffffff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.chef-account-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.chef-avatar {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #496758;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.chef-account-info strong {
+    display: block;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.chef-account-info span {
+    display: block;
+    font-size: 12px;
+    color: #c2d2c8;
+    margin-top: 4px;
+}
+
+.chef-logout {
+    padding: 10px 18px;
+    border: 1px solid #81988b;
+    border-radius: 9px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+.chef-logout:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.chef-logout:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .chef-account {
+        width: calc(100% - 24px);
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .chef-logout {
+        padding: 8px 12px;
+    }
+}
+

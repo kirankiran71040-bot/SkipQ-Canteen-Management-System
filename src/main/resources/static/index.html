@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#233D32">
+
+    <meta name="description"
+          content="Skip the queue and enjoy your campus break.">
+
+    <title>SkipQ. | Your Campus Food Club</title>
+
+    <link rel="stylesheet" href="/css/style.css?v=3">
+
+    <script src="/js/student.js?v=3" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="brand">
+                SkipQ<span>.</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#home" class="active">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#orders">My Orders</a>
+            </nav>
+
+            <div class="wallet" id="wallet">
+                <span>My Wallet</span>
+                <strong id="walletBalance">--</strong>
+            </div>
+
+        </div>
+
+    </header>
+
+
+        <section class="student-account" aria-label="Student account">
+
+        <div class="student-identity">
+
+            <div class="student-avatar" id="studentAvatar">
+                S
+            </div>
+
+            <div class="student-details">
+                <span>WELCOME BACK</span>
+                <strong id="studentName">Student</strong>
+            </div>
+
+        </div>
+
+        <button type="button"
+                id="logoutButton"
+                class="logout-button">
+            Logout
+        </button>
+
+    </section>
+
+    <main class="main-container">
+
+        <!-- Hero Section -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    YOUR CAMPUS FOOD CLUB
+                </span>
+
+                <h1>
+                    Good food.<br>
+                    <em>Zero queues.</em>
+                </h1>
+
+                <p>
+                    Less waiting. More conversations.
+                    Make every break count.
+                </p>
+
+                <a href="#menu" class="primary-button">
+                    Explore the menu
+                </a>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <img src="/images/hero-dosa.jpg"
+                     alt="Freshly prepared crispy masala dosa">
+
+                <div class="hero-sticker">
+                    Made for<br>campus life.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Information -->
+
+        <section class="quick-info"
+                 aria-label="How SkipQ works">
+
+            <article class="info-item">
+                <span class="info-number">01</span>
+                <div>
+                    <h3>Order ahead</h3>
+                    <p>Choose your favourite food.</p>
+                </div>
+            </article>
+
+            <article class="info-item">
+                <span class="info-number">02</span>
+                <div>
+                    <h3>Relax and track</h3>
+                    <p>Follow your order progress.</p>
+                </div>
+            </article>
+
+            <article class="info-item">
+                <span class="info-number">03</span>
+                <div>
+                    <h3>Grab and go</h3>
+                    <p>Collect when your food is ready.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- Food Menu -->
+
+        <section class="menu-section" id="menu">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">THE MENU</span>
+                    <h2>What's cooking?</h2>
+                    <p>Good food for your busy campus days.</p>
+                </div>
+
+                <span class="connection-status"
+                      id="connectionStatus">
+                    Connecting...
+                </span>
+
+            </div>
+
+
+            <!-- Search -->
+
+            <div class="search-container">
+
+                <svg width="22" height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     aria-hidden="true">
+
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+
+                </svg>
+
+                <input type="search"
+                       id="searchInput"
+                       aria-label="Search food"
+                       placeholder="What are you craving today?">
+
+            </div>
+
+
+            <!-- Categories -->
+
+            <div class="categories"
+                 aria-label="Food categories">
+
+                <button type="button"
+                        class="category active"
+                        data-category="All"
+                        aria-pressed="true">
+                    All items
+                </button>
+
+                <button type="button"
+                        class="category"
+                        data-category="Snack"
+                        aria-pressed="false">
+                    Snacks
+                </button>
+
+                <button type="button"
+                        class="category"
+                        data-category="Combo"
+                        aria-pressed="false">
+                    Combos
+                </button>
+
+            </div>
+
+
+            <!-- Dynamic Food Cards -->
+
+            <div class="food-grid"
+                 id="foodGrid"
+                 aria-live="polite">
+
+                <p>Loading today's menu...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Order Tracking -->
+
+        <section class="orders-section" id="orders">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR ACTIVITY</span>
+                    <h2>My orders.</h2>
+                    <p>Track your food from kitchen to pickup.</p>
+                </div>
+
+            </div>
+
+            <div class="orders-grid"
+                 id="ordersGrid"
+                 aria-live="polite">
+
+                <p>Loading your orders...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Order Dialog -->
+
+    <dialog class="order-dialog" id="orderDialog">
+
+        <div class="dialog-header">
+
+            <h2>Make it yours.</h2>
+
+            <button type="button"
+                    class="close-button"
+                    id="closeDialog"
+                    aria-label="Close order dialog">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="selected-food">
+
+            <img id="selectedImage"
+                 alt=""
+                 hidden>
+
+            <div>
+                <h3 id="selectedName"></h3>
+                <p id="selectedPrice"></p>
+            </div>
+
+        </div>
+
+        <form id="orderForm">
+
+            <div class="quantity-section">
+
+                <span>Quantity</span>
+
+                <div class="quantity-control">
+
+                    <button type="button"
+                            id="decreaseQty"
+                            aria-label="Decrease quantity">
+                        &minus;
+                    </button>
+
+                    <output id="quantity">1</output>
+
+                    <button type="button"
+                            id="increaseQty"
+                            aria-label="Increase quantity">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <fieldset class="spice-section">
+
+                <legend>How spicy?</legend>
+
+                <div class="spice-options">
+
+                    <label>
+                        <input type="radio"
+                               name="spice"
+                               value="LOW">
+                        <span>Mild</span>
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="spice"
+                               value="MEDIUM"
+                               checked>
+                        <span>Medium</span>
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="spice"
+                               value="HIGH">
+                        <span>Spicy</span>
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+
+            <div class="order-total">
+
+                <span>Total amount</span>
+                <strong id="orderTotal">--</strong>
+
+            </div>
+
+            <p id="orderError" role="alert"></p>
+
+            <button type="submit"
+                    class="primary-button checkout-button"
+                    id="placeOrderButton">
+
+                Place order
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Notification -->
+
+    <div class="toast"
+         id="toast"
+         role="status"
+         hidden>
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="/" class="brand">
+                SkipQ<span>.</span>
+            </a>
+
+            <p>Good food. Better breaks.</p>
+
+            <span>Built for campus life.</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+

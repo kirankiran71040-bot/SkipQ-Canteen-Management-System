@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join SkipQ</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #f5f2e9;
+            font-family: Arial, sans-serif;
+            color: #173e32;
+            padding: 24px;
+        }
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 36px;
+            border-radius: 24px;
+            box-shadow: 0 15px 50px #173e3215;
+        }
+        .brand {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        h1 { font-size: 32px; }
+        p { color: #65736b; line-height: 1.6; }
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5ddd6;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 15px;
+            border: 0;
+            border-radius: 10px;
+            background: #173e32;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:disabled { opacity: .6; }
+        a { color: #173e32; }
+        #message { font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<main class="card">
+
+    <div class="brand">SkipQ.</div>
+
+    <h1>Skip the queue.</h1>
+
+    <p>Create your student account and enjoy
+       a smarter canteen experience.</p>
+
+    <form id="registration">
+
+        <label for="name">Full name</label>
+        <input id="name" autocomplete="name" required maxlength="100">
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               autocomplete="new-password"
+               minlength="8" required>
+
+        <button id="submit" type="submit">
+            Create account
+        </button>
+
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <p>Already registered?
+        <a href="/login">Sign in</a>
+    </p>
+
+</main>
+
+<script>
+const form = document.getElementById("registration");
+const message = document.getElementById("message");
+const button = document.getElementById("submit");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+    button.disabled = true;
+    message.textContent = "Creating account...";
+
+    try {
+
+        const csrfResponse = await fetch("/api/auth/csrf");
+
+        if (!csrfResponse.ok) {
+            throw new Error("Unable to initialize registration.");
+        }
+
+        const csrf = await csrfResponse.json();
+
+        const response = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                [csrf.headerName]: csrf.token
+            },
+            body: JSON.stringify({
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Registration failed.");
+        }
+
+        window.location.href = "/login";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>
