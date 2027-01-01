@@ -74,28 +74,55 @@ features that are not all directly invoked by the website.
 - Modern web browser
 - Internet connection for initial Maven dependency download
 
-## Running the Application
+## Running the Application (Local Demo)
 
-Open a terminal inside the project directory.
+### 1. Clone and start SkipQ
 
-Run:
+Install Java (JDK 21 recommended), Apache Maven 3.9+, and Git. Verify that `java -version` and `mvn -version` work in your terminal.
 
-    mvn clean test
+```sh
+git clone https://github.com/kirankiran71040-bot/SkipQ-Canteen-Management-System.git
+cd SkipQ-Canteen-Management-System
+mvn clean test
+mvn spring-boot:run
+```
 
-Start the application:
+Keep this terminal running. When the application starts, open [http://localhost:8080](http://localhost:8080). SQLite creates its local database automatically in `data/skipq.db`.
 
-    mvn spring-boot:run
+### 2. Create a student account
 
-Open the browser:
+Open [http://localhost:8080/register.html](http://localhost:8080/register.html), enter a name, email and a password (at least 8 characters), and register. Sign in using your new account. A new student receives a simulated ₹500 wallet balance.
 
-    http://localhost:8080
+### 3. Create chef and administrator accounts
 
-Students can register through:
+With the server still running, open a **second terminal in the same project folder**. Staff accounts are created using the included local setup utility; public registration creates student accounts only.
 
-    http://localhost:8080/register.html
+**Windows (PowerShell):**
 
-Chef and administrator accounts require separate
-authorized provisioning.
+```powershell
+mvn dependency:build-classpath "-Dmdep.outputFile=classpath.txt"
+$cp = 'target\classes;' + (Get-Content .\classpath.txt -Raw).Trim()
+java -cp $cp com.canteen.web.setup.StaffAccountSetup
+```
+
+**macOS/Linux (shell):**
+
+```sh
+mvn dependency:build-classpath -Dmdep.outputFile=classpath.txt
+java -cp "target/classes:$(cat classpath.txt)" com.canteen.web.setup.StaffAccountSetup
+```
+
+When prompted, enter `CHEF`, a staff name, a unique email, and a password of at least 12 characters. Confirm the password. Password input is hidden. Run the Java command again and enter `ADMIN` with a different email and password.
+
+### 4. Explore all three dashboards
+
+Go to [http://localhost:8080/login](http://localhost:8080) and use the account you created. The application redirects automatically according to the account role:
+
+- **Student:** `/` — browse food, place an order, and track progress.
+- **Chef:** `/chef.html` — start the next waiting order and mark it ready.
+- **Admin:** `/admin.html` — monitor orders, inventory, and recorded revenue.
+
+Log out before switching accounts, or use separate browser profiles. For a complete demo, place a few student orders, update their status from the chef dashboard, and check admin analytics. No real payments are processed. The database is deliberately excluded from GitHub, so each local installation starts with its own data; no default staff credentials are provided. Keep the prototype and demo accounts local.
 
 ## Building the Executable JAR
 
